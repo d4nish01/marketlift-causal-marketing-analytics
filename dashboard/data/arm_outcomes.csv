@@ -1,4 +1,0 @@
-arm,customers,visits,conversions,revenue,visit_rate,conversion_rate,revenue_per_customer,revenue_per_converter,conv_ci
-control,21306,2262,122,13908.33,0.10617,0.00573,0.65279,114.0027,0.00101
-mens_email,21307,3894,267,30311.69,0.18276,0.01253,1.42262,113.52692,0.00149
-womens_email,21387,3238,189,23038.107,0.1514,0.00884,1.0772,121.89477,0.00125

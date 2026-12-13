@@ -9,3 +9,5 @@ artifacts/*.pkl
 artifacts/*.joblib
 .pytest_cache/
 .DS_Store
+# Generated dashboard / Power BI extracts (recreate with --stage reports)
+dashboard/data/
