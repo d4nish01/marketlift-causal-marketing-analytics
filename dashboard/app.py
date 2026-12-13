@@ -198,9 +198,10 @@ def page_ml(customers, scores, tables, results):
             st.dataframe(up[["strategy", "qini", "qini_ci_low", "qini_ci_high",
                              "uplift_at_10pct", "uplift_at_20pct", "uplift_at_30pct"]].round(5),
                          hide_index=True, width="stretch")
-    for name, caption in [("11_qini_curves.png", "Qini curves"),
-                          ("09_calibration.png", "Probability calibration"),
-                          ("13_tau_distribution_calibration.png", "Effect distribution and calibration")]:
+    for name, caption in [("11_qini_curves.png", "Qini curves: cumulative incremental conversion by depth"),
+                          ("09_calibration.png", "Probability calibration of the response model"),
+                          ("10_feature_importance.png", "Response-model feature importance"),
+                          ("13_tau_distribution_calibration.png", "Predicted effects and effect calibration")]:
         path = FIGURES / name
         if path.exists():
             st.image(str(path), caption=caption, width="stretch")
