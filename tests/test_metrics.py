@@ -47,6 +47,14 @@ def test_policy_value_ipw_recovers_ate_for_everyone():
     assert value == pytest.approx(ate, rel=0.05)
 
 
+def test_top_k_mask_selects_by_rank_not_by_position():
+    score = np.array([0.1, 0.9, 0.8, 0.2, 0.7, 0.3, 0.6, 0.4, 0.5, 0.0])
+    mask = metrics.top_k_mask(score, 0.3)
+    assert mask.sum() == 3
+    # Highest scores are indices 1, 2 and 4 - not the first three rows.
+    assert set(np.flatnonzero(mask)) == {1, 2, 4}
+
+
 def test_precision_at_k_matches_manual():
     y = np.array([1, 0, 1, 0, 0, 0, 0, 0, 0, 0])
     score = np.array([0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0])

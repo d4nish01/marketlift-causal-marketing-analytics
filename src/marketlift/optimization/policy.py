@@ -54,9 +54,7 @@ def _policy_curve(df: pd.DataFrame, k_grid=K_GRID) -> pd.DataFrame:
         rows.append({"k": float(k), "strategy": "random", "incr_conv_rate": ate,
                      "n_targeted": n})
         for strategy, col in [("propensity", "p_response"), ("uplift", "uplift_score")]:
-            order = np.argsort(-df[col].to_numpy())
-            mask = np.zeros(len(df), dtype=bool)
-            mask[order[:n]] = True
+            mask = metrics.top_k_mask(df[col].to_numpy(), k)
             rows.append({"k": float(k), "strategy": strategy,
                          "incr_conv_rate": metrics.policy_value_ipw(y, t, mask, p_treat),
                          "n_targeted": n})
@@ -150,9 +148,7 @@ def run(settings: Settings) -> Dict:
     # Bootstrap uncertainty on the 20% uplift policy.
     y = df["conversion"].to_numpy()
     t = df["treatment"].to_numpy()
-    order = np.argsort(-df["uplift_score"].to_numpy())
-    mask = np.zeros(len(df), dtype=bool)
-    mask[order[: int(0.2 * len(df))]] = True
+    mask = metrics.top_k_mask(df["uplift_score"].to_numpy(), 0.2)
     rng = np.random.default_rng(settings.split.seed)
     boot = []
     for _ in range(500):
@@ -162,9 +158,7 @@ def run(settings: Settings) -> Dict:
         boot.append(metrics.policy_value_ipw(y[idx], t[idx], mask[idx], float(t[idx].mean())))
     boot = np.array(boot)
     uplift20 = float(metrics.policy_value_ipw(y, t, mask, float(t.mean())))
-    prop_order = np.argsort(-df["p_response"].to_numpy())
-    prop_mask = np.zeros(len(df), dtype=bool)
-    prop_mask[prop_order[: int(0.2 * len(df))]] = True
+    prop_mask = metrics.top_k_mask(df["p_response"].to_numpy(), 0.2)
     propensity20 = float(metrics.policy_value_ipw(y, t, prop_mask, float(t.mean())))
 
     # Figures

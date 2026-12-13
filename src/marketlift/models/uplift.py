@@ -214,7 +214,7 @@ def evaluate(settings: Settings) -> Dict:
         row["qini"] = metrics.qini_coefficient(y, t, score)
         row["auuc_per_1000"] = metrics.auuc(y, t, score)
         row["policy_value_ipw_top20"] = metrics.policy_value_ipw(
-            y, t, np.argsort(-score) < int(0.2 * len(y)), p_treat)
+            y, t, metrics.top_k_mask(score, 0.2), p_treat)
         row["mean_score"] = float(np.mean(score))
         rows.append(row)
     comparison = pd.DataFrame(rows)

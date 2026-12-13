@@ -168,6 +168,20 @@ def incremental_conversions_at_k(y, t, score, k: float, population: int | None =
     return float(rate * n * k)
 
 
+def top_k_mask(score: Sequence[float], k: float) -> np.ndarray:
+    """Boolean mask of the top-k fraction of customers by score.
+
+    Built explicitly rather than with an index comparison, because comparing
+    ``argsort(score) < n`` selects rows by position value instead of by rank -
+    a mistake that silently targets the first n rows regardless of score.
+    """
+    score = np.asarray(score, dtype=float)
+    n = max(int(round(len(score) * k)), 1)
+    mask = np.zeros(len(score), dtype=bool)
+    mask[np.argsort(-score, kind="mergesort")[:n]] = True
+    return mask
+
+
 def policy_value_ipw(y, t, targeted: np.ndarray, p_treat: float) -> float:
     """IPW estimate of the incremental conversion rate for a targeting rule."""
     y = np.asarray(y, dtype=float)
