@@ -65,9 +65,9 @@ def stage_stats(settings: Settings):
     return res
 
 
-def stage_predictive(settings: Settings):
+def stage_predictive(settings: Settings, models=None):
     from marketlift.models import predictive
-    return predictive.run(settings)
+    return predictive.run(settings, models=models)
 
 
 def stage_uplift(settings: Settings):
@@ -109,6 +109,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Run the MarketLift pipeline")
     ap.add_argument("--stage", default="all", help="comma-separated stages or 'all'")
     ap.add_argument("--config", default=None)
+    ap.add_argument("--models", default=None,
+                    help="comma-separated model families for a checkpointed stage")
     args = ap.parse_args()
 
     settings = Settings.load(args.config)
@@ -120,7 +122,10 @@ def main() -> None:
     timings = {}
     for stage in stages:
         t0 = time.time()
-        RUNNERS[stage](settings)
+        if stage in ("predictive", "uplift") and args.models:
+            RUNNERS[stage](settings, models=[m.strip() for m in args.models.split(",")])
+        else:
+            RUNNERS[stage](settings)
         timings[stage] = round(time.time() - t0, 2)
         _log(f"{stage} finished in {timings[stage]}s")
 

@@ -1,0 +1,5 @@
+model,cv_pr_auc,val_pr_auc,val_roc_auc,test_pr_auc,test_roc_auc,test_log_loss,test_precision_at_10pct
+xgboost,0.015298,0.017308,0.58391,0.014897,0.617543,0.051284,0.0
+logistic_regression,0.015084,0.016316,0.596917,0.016736,0.651621,0.050982,0.0
+lightgbm,0.013019,0.015697,0.599035,0.018059,0.633728,0.050929,0.0
+random_forest,,0.014028,0.599378,0.016107,0.602718,0.051501,0.0

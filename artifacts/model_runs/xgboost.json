@@ -1,0 +1,45 @@
+{
+  "name": "xgboost",
+  "params": {
+    "n_estimators": 700,
+    "learning_rate": 0.029076538223100416,
+    "max_depth": 3,
+    "min_child_weight": 35.836423838891776,
+    "subsample": 0.76537176288557,
+    "colsample_bytree": 0.713128520713276,
+    "reg_lambda": 0.030369143637759343,
+    "n_jobs": -1,
+    "random_state": 42,
+    "eval_metric": "logloss",
+    "verbosity": 0
+  },
+  "cv_pr_auc": 0.015297834503654554,
+  "n_trials": 14,
+  "val": {
+    "roc_auc": 0.5839097873215541,
+    "pr_auc": 0.01730828482021289,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "log_loss": 0.05114611535380039,
+    "brier": 0.008897790873369296,
+    "base_rate": 0.008984375,
+    "threshold": 0.5,
+    "n": 12800,
+    "positives": 115
+  },
+  "test": {
+    "roc_auc": 0.6175429304568377,
+    "pr_auc": 0.014896716061791264,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "log_loss": 0.05128394318117795,
+    "brier": 0.009043683634633497,
+    "base_rate": 0.009139910944457465,
+    "threshold": 0.5,
+    "n": 12801,
+    "positives": 117
+  },
+  "seconds": 51.7
+}

@@ -1,0 +1,45 @@
+{
+  "name": "lightgbm",
+  "params": {
+    "n_estimators": 200,
+    "learning_rate": 0.016274251741025775,
+    "num_leaves": 8,
+    "min_child_samples": 47,
+    "subsample": 0.7554709158757928,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7085396127095583,
+    "reg_lambda": 2.0651425578959257,
+    "n_jobs": -1,
+    "random_state": 42,
+    "verbose": -1
+  },
+  "cv_pr_auc": 0.013019214045468462,
+  "n_trials": 14,
+  "val": {
+    "roc_auc": 0.5990354921081044,
+    "pr_auc": 0.01569698775515401,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "log_loss": 0.05067297413267489,
+    "brier": 0.008890368562567742,
+    "base_rate": 0.008984375,
+    "threshold": 0.5,
+    "n": 12800,
+    "positives": 115
+  },
+  "test": {
+    "roc_auc": 0.6337282719733051,
+    "pr_auc": 0.01805932059614039,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "log_loss": 0.05092869984228389,
+    "brier": 0.009033318864290403,
+    "base_rate": 0.009139910944457465,
+    "threshold": 0.5,
+    "n": 12801,
+    "positives": 117
+  },
+  "seconds": 79.1
+}

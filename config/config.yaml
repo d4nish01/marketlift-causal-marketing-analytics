@@ -17,8 +17,8 @@ split:
 modeling:
   seed: 42
   n_splits: 5
-  optuna_trials: 30
-  optuna_timeout_seconds: 420
+  optuna_trials: 14
+  optuna_timeout_seconds: 200
 
 business:
   # Assumptions, not dataset facts. Used only for the financial layer, which is

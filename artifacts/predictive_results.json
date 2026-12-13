@@ -1,0 +1,250 @@
+{
+  "selected_model": "xgboost",
+  "selection_metric": "validation PR-AUC",
+  "models": {
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "params": {
+        "C": 0.008485703978216136,
+        "class_weight": null,
+        "solver": "lbfgs"
+      },
+      "cv_pr_auc": 0.015083723246597161,
+      "n_trials": 14,
+      "val": {
+        "roc_auc": 0.5969172764819797,
+        "pr_auc": 0.016315530136407137,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.050590103109899726,
+        "brier": 0.008887912330588936,
+        "base_rate": 0.008984375,
+        "threshold": 0.5,
+        "n": 12800,
+        "positives": 115
+      },
+      "test": {
+        "roc_auc": 0.6516207915214538,
+        "pr_auc": 0.01673627005293419,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.0509820503622106,
+        "brier": 0.009036911851570595,
+        "base_rate": 0.009139910944457465,
+        "threshold": 0.5,
+        "n": 12801,
+        "positives": 117
+      },
+      "seconds": 4.4
+    },
+    "random_forest": {
+      "name": "random_forest",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_leaf": 80,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "cv_pr_auc": null,
+      "n_trials": 0,
+      "val": {
+        "roc_auc": 0.5993775599389899,
+        "pr_auc": 0.01402801359556347,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05089621635973463,
+        "brier": 0.00889535429016701,
+        "base_rate": 0.008984375,
+        "threshold": 0.5,
+        "n": 12800,
+        "positives": 115
+      },
+      "test": {
+        "roc_auc": 0.6027177384793279,
+        "pr_auc": 0.01610677127215967,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05150090051828709,
+        "brier": 0.009044044214674226,
+        "base_rate": 0.009139910944457465,
+        "threshold": 0.5,
+        "n": 12801,
+        "positives": 117
+      },
+      "seconds": 5.8
+    },
+    "lightgbm": {
+      "name": "lightgbm",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.016274251741025775,
+        "num_leaves": 8,
+        "min_child_samples": 47,
+        "subsample": 0.7554709158757928,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7085396127095583,
+        "reg_lambda": 2.0651425578959257,
+        "n_jobs": -1,
+        "random_state": 42,
+        "verbose": -1
+      },
+      "cv_pr_auc": 0.013019214045468462,
+      "n_trials": 14,
+      "val": {
+        "roc_auc": 0.5990354921081044,
+        "pr_auc": 0.01569698775515401,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05067297413267489,
+        "brier": 0.008890368562567742,
+        "base_rate": 0.008984375,
+        "threshold": 0.5,
+        "n": 12800,
+        "positives": 115
+      },
+      "test": {
+        "roc_auc": 0.6337282719733051,
+        "pr_auc": 0.01805932059614039,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05092869984228389,
+        "brier": 0.009033318864290403,
+        "base_rate": 0.009139910944457465,
+        "threshold": 0.5,
+        "n": 12801,
+        "positives": 117
+      },
+      "seconds": 79.1
+    },
+    "xgboost": {
+      "name": "xgboost",
+      "params": {
+        "n_estimators": 700,
+        "learning_rate": 0.029076538223100416,
+        "max_depth": 3,
+        "min_child_weight": 35.836423838891776,
+        "subsample": 0.76537176288557,
+        "colsample_bytree": 0.713128520713276,
+        "reg_lambda": 0.030369143637759343,
+        "n_jobs": -1,
+        "random_state": 42,
+        "eval_metric": "logloss",
+        "verbosity": 0
+      },
+      "cv_pr_auc": 0.015297834503654554,
+      "n_trials": 14,
+      "val": {
+        "roc_auc": 0.5839097873215541,
+        "pr_auc": 0.01730828482021289,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05114611535380039,
+        "brier": 0.008897790873369296,
+        "base_rate": 0.008984375,
+        "threshold": 0.5,
+        "n": 12800,
+        "positives": 115
+      },
+      "test": {
+        "roc_auc": 0.6175429304568377,
+        "pr_auc": 0.014896716061791264,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "log_loss": 0.05128394318117795,
+        "brier": 0.009043683634633497,
+        "base_rate": 0.009139910944457465,
+        "threshold": 0.5,
+        "n": 12801,
+        "positives": 117
+      },
+      "seconds": 51.7
+    }
+  },
+  "calibrated_selected_model": {
+    "test": {
+      "roc_auc": 0.6338738217877291,
+      "pr_auc": 0.01589233959941475,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "log_loss": 0.05098357545882376,
+      "brier": 0.009037145266479168,
+      "base_rate": 0.009139910944457465,
+      "threshold": 0.5,
+      "n": 12801,
+      "positives": 117,
+      "ece": 0.0016174434054213736,
+      "ece_uncalibrated": 0.0024182067180159926,
+      "precision_at_10pct": 0.01953125,
+      "lift_at_10pct": 2.1369190705128203
+    },
+    "val": {
+      "roc_auc": 0.6958410310020393,
+      "pr_auc": 0.026204573721544826,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "log_loss": 0.04943192050158827,
+      "brier": 0.008856643816991305,
+      "base_rate": 0.008984375,
+      "threshold": 0.5,
+      "n": 12800,
+      "positives": 115
+    }
+  },
+  "test_base_rate": 0.009139910944457465,
+  "test_positives": 117,
+  "top_features": [
+    {
+      "feature": "both_categories",
+      "importance": 0.08248815685510635
+    },
+    {
+      "feature": "history_per_month",
+      "importance": 0.06669609993696213
+    },
+    {
+      "feature": "newbie",
+      "importance": 0.06344090402126312
+    },
+    {
+      "feature": "channel_Multichannel",
+      "importance": 0.05925222486257553
+    },
+    {
+      "feature": "zip_code_Rural",
+      "importance": 0.055604565888643265
+    },
+    {
+      "feature": "mens",
+      "importance": 0.055513013154268265
+    },
+    {
+      "feature": "recency",
+      "importance": 0.05087513476610184
+    },
+    {
+      "feature": "womens",
+      "importance": 0.050647150725126266
+    },
+    {
+      "feature": "history",
+      "importance": 0.049857139587402344
+    },
+    {
+      "feature": "history_segment_3) $200 - $350",
+      "importance": 0.049798183143138885
+    }
+  ]
+}
