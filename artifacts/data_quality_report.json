@@ -1,0 +1,141 @@
+{
+  "rows": 64000,
+  "columns": 24,
+  "raw_md5": "0af45f3c7ee495ed5654b398b1aab809",
+  "source_url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+  "validation_raw": {
+    "checks": [
+      {
+        "check": "schema.columns",
+        "passed": true,
+        "detail": "expected ['recency', 'history_segment', 'history', 'mens', 'womens', 'zip_code', 'newbie', 'channel', 'segment', 'visit', 'conversion', 'spend'], got ['recency', 'history_segment', 'history', 'mens', 'womens', 'zip_code', 'newbie', 'channel', 'segment', 'visit', 'conversion', 'spend']",
+        "severity": "error"
+      },
+      {
+        "check": "schema.row_count",
+        "passed": true,
+        "detail": "64,000 rows (documented: 64,000)",
+        "severity": "error"
+      },
+      {
+        "check": "integrity.missing_values",
+        "passed": true,
+        "detail": "0 missing cells across 12 columns",
+        "severity": "error"
+      },
+      {
+        "check": "design.arms_present",
+        "passed": true,
+        "detail": "arms: {'Womens E-Mail': 21387, 'Mens E-Mail': 21307, 'No E-Mail': 21306}",
+        "severity": "error"
+      },
+      {
+        "check": "design.arm_balance",
+        "passed": true,
+        "detail": "max-min arm share difference = 0.1266% (threshold 1%)",
+        "severity": "error"
+      },
+      {
+        "check": "outcome.binary_flags",
+        "passed": true,
+        "detail": "visit=[np.int64(0), np.int64(1)], conversion=[np.int64(0), np.int64(1)]",
+        "severity": "error"
+      },
+      {
+        "check": "outcome.spend_non_negative",
+        "passed": true,
+        "detail": "min spend = 0.00",
+        "severity": "error"
+      },
+      {
+        "check": "outcome.spend_implies_conversion",
+        "passed": true,
+        "detail": "0 rows have spend > 0 without a conversion",
+        "severity": "error"
+      },
+      {
+        "check": "outcome.conversion_with_spend",
+        "passed": true,
+        "detail": "0 conversions recorded with zero spend",
+        "severity": "warning"
+      },
+      {
+        "check": "design.covariate_balance_smd",
+        "passed": true,
+        "detail": "standardised mean differences (treated vs control): recency=+0.0060, history=+0.0071, mens=-0.0066, womens=+0.0063, newbie=+0.0008",
+        "severity": "error"
+      },
+      {
+        "check": "design.assignment_independent.zip_code",
+        "passed": true,
+        "detail": "chi-square p=0.5334",
+        "severity": "error"
+      },
+      {
+        "check": "design.assignment_independent.channel",
+        "passed": true,
+        "detail": "chi-square p=0.8401",
+        "severity": "error"
+      },
+      {
+        "check": "integrity.duplicate_feature_vectors",
+        "passed": true,
+        "detail": "7,130 rows share an identical feature vector; retained because each row is a distinct customer and no customer identifier exists to deduplicate on",
+        "severity": "info"
+      }
+    ],
+    "n_checks": 13,
+    "n_failed": 0,
+    "passed": true
+  },
+  "validation_processed": {
+    "checks": [
+      {
+        "check": "processed.row_count",
+        "passed": true,
+        "detail": "64,000 rows",
+        "severity": "error"
+      },
+      {
+        "check": "processed.unique_customer_id",
+        "passed": true,
+        "detail": "64,000 unique ids",
+        "severity": "error"
+      },
+      {
+        "check": "processed.treatment_binary",
+        "passed": true,
+        "detail": "treatment values [np.int8(0), np.int8(1)]",
+        "severity": "error"
+      },
+      {
+        "check": "processed.treatment_matches_arm",
+        "passed": true,
+        "detail": "treatment flag consistent with arm label",
+        "severity": "error"
+      },
+      {
+        "check": "processed.history_segment_ordinal",
+        "passed": true,
+        "detail": "range 1-7",
+        "severity": "error"
+      }
+    ],
+    "n_checks": 5,
+    "n_failed": 0,
+    "passed": true
+  },
+  "arm_counts": {
+    "womens_email": 21387,
+    "mens_email": 21307,
+    "control": 21306
+  },
+  "split_counts": {
+    "train": 38399,
+    "test": 12801,
+    "val": 12800
+  },
+  "conversions": 578,
+  "visits": 9394,
+  "spend_total": 67258.1328125
+}

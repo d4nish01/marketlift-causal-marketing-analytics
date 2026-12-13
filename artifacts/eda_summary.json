@@ -1,0 +1,20 @@
+{
+  "customers": 64000,
+  "conversions": 578,
+  "visits": 9394,
+  "overall_conversion_rate": 0.00903125,
+  "historical_value_total": 15493483.0,
+  "campaign_revenue_total": 67258.1328125,
+  "avg_order_value_converters": 116.3635482788086,
+  "median_order_value_converters": 80.79499816894531,
+  "top_10pct_value_share": 0.3469,
+  "top_20pct_value_share": 0.5372,
+  "share_newbie": 0.50225,
+  "share_multichannel": 0.12128125,
+  "value_tier_customers": {
+    "High": 16000,
+    "Low": 16000,
+    "Mid": 16000,
+    "Top": 16000
+  }
+}

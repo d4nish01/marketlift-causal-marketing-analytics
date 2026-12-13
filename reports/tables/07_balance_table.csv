@@ -1,0 +1,10 @@
+variable,mean_treated,mean_control,smd,variance_ratio,type,abs_smd
+history_per_month,97.40059,95.02745,0.01284,1.10501,numeric,0.01284
+zip_code,,,0.00881,,categorical (worst level: Rural),0.00881
+history,242.686,240.88265,0.00706,1.04084,numeric,0.00706
+mens,0.54994,0.55322,-0.00661,1.00135,numeric,0.00661
+womens,0.55076,0.54764,0.00627,0.99874,numeric,0.00627
+recency,5.77074,5.74969,0.006,1.00866,numeric,0.006
+is_multichannel,0.12077,0.12231,-0.00473,0.98907,numeric,0.00473
+channel,,,-0.00473,,categorical (worst level: Multichannel),0.00473
+newbie,0.50239,0.50197,0.00084,0.99997,numeric,0.00084

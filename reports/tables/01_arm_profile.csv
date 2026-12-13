@@ -1,0 +1,4 @@
+arm,customers,avg_history,median_history,avg_recency_months,share_newbie,share_multichannel,share_mens_buyer,share_womens_buyer
+control,21306,240.8826,156.655,5.7497,0.502,0.1223,0.5532,0.5476
+mens_email,21307,242.8359,157.22,5.7736,0.5015,0.1209,0.5509,0.5514
+womens_email,21387,242.5366,160.09,5.7678,0.5032,0.1206,0.5489,0.5501

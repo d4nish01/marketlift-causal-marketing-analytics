@@ -1,0 +1,10 @@
+affinity,arm,n,conv
+Both categories,control,2149,0.00931
+Both categories,mens_email,2181,0.0243
+Both categories,womens_email,2118,0.01464
+Men's only,control,9638,0.0055
+Men's only,mens_email,9558,0.01151
+Men's only,womens_email,9622,0.00613
+Women's only,control,9519,0.00515
+Women's only,mens_email,9568,0.01087
+Women's only,womens_email,9647,0.01026
