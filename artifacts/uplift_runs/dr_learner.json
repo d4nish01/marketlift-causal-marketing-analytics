@@ -1,0 +1,9 @@
+{
+  "name": "dr_learner",
+  "seconds": 6.2,
+  "val_tau_mean": 0.00487970815199035,
+  "test_tau_mean": 0.0047777847549471345,
+  "val_tau_std": 0.020833092038852304,
+  "test_tau_std": 0.02081066812064315,
+  "share_positive_test": 0.7525974533239591
+}

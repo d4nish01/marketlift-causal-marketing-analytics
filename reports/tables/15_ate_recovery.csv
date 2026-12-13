@@ -1,0 +1,6 @@
+model,mean_tau_test,mean_tau_val,experimental_ate_full_sample
+s_learner,0.004974,0.00499,0.004955
+t_learner,0.005988,0.005972,0.004955
+x_learner,0.004952,0.005051,0.004955
+dr_learner,0.004778,0.00488,0.004955
+causal_forest,0.005079,0.005094,0.004955

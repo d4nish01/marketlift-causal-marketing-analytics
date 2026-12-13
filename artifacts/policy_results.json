@@ -1,0 +1,247 @@
+{
+  "best_uplift_model": "s_learner",
+  "assumptions": {
+    "email_cost_usd": 0.1,
+    "gross_margin_rate": 0.4,
+    "avg_order_value_usd": 116.3635482788086,
+    "breakeven_incremental_conversion_rate": 0.002148439126323277
+  },
+  "strategy_summary": [
+    {
+      "strategy": "no_campaign",
+      "optimal_k": 0.0,
+      "n_targeted": 0,
+      "incr_conv_rate": 0.0,
+      "incremental_conversions": 0.0,
+      "incremental_revenue": 0.0,
+      "campaign_cost": 0.0,
+      "net_contribution": 0.0,
+      "roi": null,
+      "cost_per_incr_conversion": null,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4
+    },
+    {
+      "strategy": "everyone",
+      "optimal_k": 1.0,
+      "n_targeted": 12801,
+      "incr_conv_rate": 0.0049083046187341816,
+      "incremental_conversions": 62.831207424416256,
+      "incremental_revenue": 7311.262238546898,
+      "campaign_cost": 1280.1000000000001,
+      "net_contribution": 1644.404895418759,
+      "roi": 1.2845909658766963,
+      "cost_per_incr_conversion": 20.373633620520753,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4
+    },
+    {
+      "strategy": "random",
+      "optimal_k": 1.0,
+      "n_targeted": 12801,
+      "incr_conv_rate": 0.0049083046187341816,
+      "incremental_conversions": 62.831207424416256,
+      "incremental_revenue": 7311.262238546898,
+      "campaign_cost": 1280.1000000000001,
+      "net_contribution": 1644.404895418759,
+      "roi": 1.2845909658766963,
+      "cost_per_incr_conversion": 20.373633620520753,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4
+    },
+    {
+      "strategy": "propensity",
+      "optimal_k": 0.6,
+      "n_targeted": 7681,
+      "incr_conv_rate": 0.007209713318914065,
+      "incremental_conversions": 55.37780800257893,
+      "incremental_revenue": 6443.958235082686,
+      "campaign_cost": 768.1,
+      "net_contribution": 1809.4832940330748,
+      "roi": 2.355791295447305,
+      "cost_per_incr_conversion": 13.870177020445261,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4
+    },
+    {
+      "strategy": "uplift",
+      "optimal_k": 0.4,
+      "n_targeted": 5120,
+      "incr_conv_rate": 0.010535546830155621,
+      "incremental_conversions": 53.94199977039678,
+      "incremental_revenue": 6276.8824945380475,
+      "campaign_cost": 512.0,
+      "net_contribution": 1998.7529978152193,
+      "roi": 3.90381444885785,
+      "cost_per_incr_conversion": 9.491676285256748,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4
+    }
+  ],
+  "at_20pct": [
+    {
+      "k": 0.2,
+      "strategy": "no_campaign",
+      "incr_conv_rate": 0.0,
+      "n_targeted": 0,
+      "incremental_conversions": 0.0,
+      "incremental_revenue": 0.0,
+      "gross_profit": 0.0,
+      "campaign_cost": 0.0,
+      "net_contribution": 0.0,
+      "roi": null,
+      "cost_per_incr_conversion": null,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4,
+      "aov_usd": 116.3635482788086
+    },
+    {
+      "k": 0.2,
+      "strategy": "everyone",
+      "incr_conv_rate": 0.0049083046187341816,
+      "n_targeted": 12801,
+      "incremental_conversions": 62.831207424416256,
+      "incremental_revenue": 7311.262238546898,
+      "gross_profit": 2924.504895418759,
+      "campaign_cost": 1280.1000000000001,
+      "net_contribution": 1644.404895418759,
+      "roi": 1.2845909658766963,
+      "cost_per_incr_conversion": 20.373633620520753,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4,
+      "aov_usd": 116.3635482788086
+    },
+    {
+      "k": 0.2,
+      "strategy": "random",
+      "incr_conv_rate": 0.0049083046187341816,
+      "n_targeted": 2560,
+      "incremental_conversions": 12.565259823959504,
+      "incremental_revenue": 1462.1382181610857,
+      "gross_profit": 584.8552872644343,
+      "campaign_cost": 256.0,
+      "net_contribution": 328.8552872644343,
+      "roi": 1.2845909658766965,
+      "cost_per_incr_conversion": 20.37363362052075,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4,
+      "aov_usd": 116.3635482788086
+    },
+    {
+      "k": 0.2,
+      "strategy": "propensity",
+      "incr_conv_rate": 0.012283055615008406,
+      "n_targeted": 2560,
+      "incremental_conversions": 31.44462237442152,
+      "incremental_revenue": 3659.0078337749037,
+      "gross_profit": 1463.6031335099615,
+      "campaign_cost": 256.0,
+      "net_contribution": 1207.6031335099615,
+      "roi": 4.717199740273287,
+      "cost_per_incr_conversion": 8.141296688245237,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4,
+      "aov_usd": 116.3635482788086
+    },
+    {
+      "k": 0.2,
+      "strategy": "uplift",
+      "incr_conv_rate": 0.01521927157855002,
+      "n_targeted": 2560,
+      "incremental_conversions": 38.96133524108805,
+      "incremental_revenue": 4533.679214333196,
+      "gross_profit": 1813.4716857332785,
+      "campaign_cost": 256.0,
+      "net_contribution": 1557.4716857332785,
+      "roi": 6.083873772395619,
+      "cost_per_incr_conversion": 6.570616700272279,
+      "email_cost_usd": 0.1,
+      "gross_margin_rate": 0.4,
+      "aov_usd": 116.3635482788086
+    }
+  ],
+  "top20_uplift": {
+    "policy_value": 0.01521927157855002,
+    "ci_low": 0.008123781685981922,
+    "ci_high": 0.022696295350728195,
+    "n_boot": 500
+  },
+  "top20_propensity": {
+    "policy_value": 0.012283055615008406
+  },
+  "sensitivity_net": {
+    "0.20": {
+      "0.02": 1219.4,
+      "0.05": 999.38,
+      "0.10": 743.38,
+      "0.20": 406.29,
+      "0.40": 127.77
+    },
+    "0.30": {
+      "0.02": 1950.71,
+      "0.05": 1627.06,
+      "0.10": 1371.06,
+      "0.20": 929.44,
+      "0.40": 377.48
+    },
+    "0.40": {
+      "0.02": 2682.02,
+      "0.05": 2317.19,
+      "0.10": 1998.75,
+      "0.20": 1486.75,
+      "0.40": 812.58
+    },
+    "0.50": {
+      "0.02": 3413.33,
+      "0.05": 3048.5,
+      "0.10": 2626.44,
+      "0.20": 2114.44,
+      "0.40": 1335.73
+    },
+    "0.60": {
+      "0.02": 4144.64,
+      "0.05": 3779.81,
+      "0.10": 3254.13,
+      "0.20": 2742.13,
+      "0.40": 1858.87
+    }
+  },
+  "sensitivity_optimal_k": {
+    "0.20": {
+      "0.02": 0.95,
+      "0.05": 0.4,
+      "0.10": 0.4,
+      "0.20": 0.25,
+      "0.40": 0.05
+    },
+    "0.30": {
+      "0.02": 0.95,
+      "0.05": 0.4,
+      "0.10": 0.4,
+      "0.20": 0.25,
+      "0.40": 0.1
+    },
+    "0.40": {
+      "0.02": 0.95,
+      "0.05": 0.95,
+      "0.10": 0.4,
+      "0.20": 0.4,
+      "0.40": 0.25
+    },
+    "0.50": {
+      "0.02": 0.95,
+      "0.05": 0.95,
+      "0.10": 0.4,
+      "0.20": 0.4,
+      "0.40": 0.25
+    },
+    "0.60": {
+      "0.02": 0.95,
+      "0.05": 0.95,
+      "0.10": 0.4,
+      "0.20": 0.4,
+      "0.40": 0.25
+    }
+  },
+  "test_customers": 12801
+}

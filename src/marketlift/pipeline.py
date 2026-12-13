@@ -70,9 +70,9 @@ def stage_predictive(settings: Settings, models=None):
     return predictive.run(settings, models=models)
 
 
-def stage_uplift(settings: Settings):
+def stage_uplift(settings: Settings, models=None):
     from marketlift.models import uplift
-    return uplift.run(settings)
+    return uplift.run(settings, models=models)
 
 
 def stage_policy(settings: Settings):

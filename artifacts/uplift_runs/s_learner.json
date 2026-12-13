@@ -1,0 +1,9 @@
+{
+  "name": "s_learner",
+  "seconds": 1.9,
+  "val_tau_mean": 0.004990033365287858,
+  "test_tau_mean": 0.004973892751875645,
+  "val_tau_std": 0.01057171985865064,
+  "test_tau_std": 0.010125377965541449,
+  "share_positive_test": 0.9064916803374736
+}

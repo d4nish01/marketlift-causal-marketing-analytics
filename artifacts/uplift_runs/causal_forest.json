@@ -1,0 +1,9 @@
+{
+  "name": "causal_forest",
+  "seconds": 27.3,
+  "val_tau_mean": 0.005093954202425924,
+  "test_tau_mean": 0.005078726170150159,
+  "val_tau_std": 0.005173421863826089,
+  "test_tau_std": 0.005213592529175168,
+  "share_positive_test": 0.8914147332239669
+}
