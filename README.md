@@ -49,7 +49,8 @@ Source: `http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytic
 dataset released by Kevin Hillstrom for the MineThatData challenge. No synthetic data is used anywhere.
 
 The Criteo Uplift Prediction dataset is the documented next step for large-scale validation; it is not
-part of the reported results (see [Limitations](#11-limitations)).
+part of the reported results. Its availability, licence (CC BY-NC-SA 4.0), schema and treatment
+definitions are recorded in `docs/DATASETS.md`, including why it was not executed here.
 
 ## 3. Results at a glance
 
