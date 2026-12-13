@@ -1,0 +1,64 @@
+"""Uplift metric tests: direction, scale and estimator behaviour."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from marketlift.evaluation import metrics
+
+
+def _sim(n=30000, seed=0):
+    rng = np.random.default_rng(seed)
+    t = rng.integers(0, 2, n)
+    tau = np.where(rng.random(n) < 0.3, 0.08, 0.0)
+    y = (rng.random(n) < 0.02 + tau * t).astype(int)
+    oracle = tau + rng.normal(0, 0.004, n)
+    return y, t, oracle
+
+
+def test_qini_orders_oracle_random_and_inverse():
+    y, t, oracle = _sim()
+    q_oracle = metrics.qini_coefficient(y, t, oracle)
+    q_random = metrics.qini_coefficient(y, t, np.random.default_rng(1).normal(size=len(y)))
+    q_inverse = metrics.qini_coefficient(y, t, -oracle)
+    assert q_oracle > 0
+    assert abs(q_random) < q_oracle
+    assert q_inverse < 0
+
+
+def test_qini_curve_endpoints():
+    y, t, oracle = _sim(5000)
+    curve = metrics.qini_curve(y, t, oracle)
+    assert curve["depth"].iloc[-1] == pytest.approx(1.0)
+    ate = y[t == 1].mean() - y[t == 0].mean()
+    assert curve["qini"].iloc[-1] == pytest.approx(ate, rel=1e-9)
+
+
+def test_uplift_at_k_monotone_quality():
+    y, t, oracle = _sim()
+    good = metrics.uplift_at_k(y, t, oracle, 0.2)
+    bad = metrics.uplift_at_k(y, t, -oracle, 0.2)
+    assert good > bad
+
+
+def test_policy_value_ipw_recovers_ate_for_everyone():
+    y, t, oracle = _sim()
+    value = metrics.policy_value_ipw(y, t, np.ones(len(y), dtype=bool), float(t.mean()))
+    ate = y[t == 1].mean() - y[t == 0].mean()
+    assert value == pytest.approx(ate, rel=0.05)
+
+
+def test_precision_at_k_matches_manual():
+    y = np.array([1, 0, 1, 0, 0, 0, 0, 0, 0, 0])
+    score = np.array([0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0])
+    res = metrics.precision_at_k(y, score, 0.2)
+    assert res["n_targeted"] == 2
+    assert res["precision"] == pytest.approx(0.5)
+
+
+def test_classification_metrics_keys():
+    y, _, tau = _sim(2000)
+    # Classification metrics need a probability, so map the effect scale to [0, 1].
+    score = np.clip(0.02 + tau, 0, 1)
+    out = metrics.classification_metrics(y, score)
+    for key in ["roc_auc", "pr_auc", "precision", "recall", "f1", "log_loss", "brier"]:
+        assert key in out
