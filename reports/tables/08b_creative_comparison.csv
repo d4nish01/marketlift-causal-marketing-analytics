@@ -1,0 +1,3 @@
+comparison,outcome,rate_treated,rate_control,abs_diff,rel_lift,ci_low,ci_high,z_stat,p_value,n_treated,n_control,k_treated,k_control
+mens_email vs womens_email,conversion,0.012531,0.008837,0.003694,0.418003,0.001746,0.005663,3.712584,0.000205,21307,21387,267,189
+mens_email vs womens_email,visit,0.182757,0.1514,0.031356,0.207109,0.024284,0.038428,8.684558,0.0,21307,21387,3894,3238

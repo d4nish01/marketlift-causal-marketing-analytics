@@ -46,6 +46,19 @@ def run(df: pd.DataFrame, settings: Settings) -> dict:
     effects = ex.arm_effect_table(df)
     effects.round(6).to_csv(tab_dir / "08_arm_effects.csv", index=False)
 
+    # 2b. Head-to-head comparison of the two creatives.
+    mens = df[df.arm == "mens_email"]
+    womens = df[df.arm == "womens_email"]
+    pairwise = pd.DataFrame([
+        {"comparison": "mens_email vs womens_email", "outcome": "conversion",
+         **ex.two_proportion_test(int(mens.conversion.sum()), len(mens),
+                                  int(womens.conversion.sum()), len(womens))},
+        {"comparison": "mens_email vs womens_email", "outcome": "visit",
+         **ex.two_proportion_test(int(mens.visit.sum()), len(mens),
+                                  int(womens.visit.sum()), len(womens))},
+    ])
+    pairwise.round(6).to_csv(tab_dir / "08b_creative_comparison.csv", index=False)
+
     # 3. Bootstrap uncertainty for the pooled treatment effect
     boot = {
         "conversion": ex.bootstrap_diff(df, "conversion", n_boot=5_000, seed=settings.split.seed),
@@ -96,6 +109,7 @@ def run(df: pd.DataFrame, settings: Settings) -> dict:
 
     results = {
         "arm_effects": effects.replace({np.nan: None}).to_dict(orient="records"),
+        "creative_comparison": pairwise.replace({np.nan: None}).to_dict(orient="records"),
         "bootstrap": boot,
         "power": power,
         "heterogeneity": het,

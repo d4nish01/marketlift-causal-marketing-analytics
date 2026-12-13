@@ -121,6 +121,40 @@
       "p_holm": 2.3276296631414698e-07
     }
   ],
+  "creative_comparison": [
+    {
+      "comparison": "mens_email vs womens_email",
+      "outcome": "conversion",
+      "rate_treated": 0.01253109306800582,
+      "rate_control": 0.008837144059475383,
+      "abs_diff": 0.003693949008530437,
+      "rel_lift": 0.4180025790764046,
+      "ci_low": 0.0017462848141901722,
+      "ci_high": 0.005662614423391559,
+      "z_stat": 3.7125842027552878,
+      "p_value": 0.0002051537746568838,
+      "n_treated": 21307,
+      "n_control": 21387,
+      "k_treated": 267,
+      "k_control": 189
+    },
+    {
+      "comparison": "mens_email vs womens_email",
+      "outcome": "visit",
+      "rate_treated": 0.18275684047496127,
+      "rate_control": 0.151400383410483,
+      "abs_diff": 0.03135645706447826,
+      "rel_lift": 0.2071094957498445,
+      "ci_low": 0.024284125814801178,
+      "ci_high": 0.038427658709805516,
+      "z_stat": 8.68455841563632,
+      "p_value": 3.802165220636663e-18,
+      "n_treated": 21307,
+      "n_control": 21387,
+      "k_treated": 3894,
+      "k_control": 3238
+    }
+  ],
   "bootstrap": {
     "conversion": {
       "point": 0.004954571155268468,

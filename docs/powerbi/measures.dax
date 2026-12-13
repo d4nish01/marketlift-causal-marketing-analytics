@@ -1,0 +1,70 @@
+-- MarketLift DAX measures
+-- Assumptions are parameters so the report recalculates when they change.
+-- Create them in Power BI Desktop: Modelling -> New parameter.
+
+Email Cost Per Send = 0.10
+Gross Margin Rate = 0.40
+
+Total Customers = COUNTROWS ( dim_customers )
+
+Conversions = SUM ( fact_outcomes[conversion] )
+
+Conversion Rate =
+DIVIDE ( [Conversions], [Total Customers] )
+
+Visit Rate =
+DIVIDE ( SUM ( fact_outcomes[visit] ), [Total Customers] )
+
+Revenue = SUM ( fact_outcomes[spend] )
+
+Revenue Per Customer =
+DIVIDE ( [Revenue], [Total Customers] )
+
+Control Conversion Rate =
+CALCULATE ( [Conversion Rate], dim_customers[arm] = "control" )
+
+Conversion Lift vs Control (pp) =
+( [Conversion Rate] - [Control Conversion Rate] ) * 100
+
+Relative Lift =
+DIVIDE ( [Conversion Rate], [Control Conversion Rate] ) - 1
+
+Incremental Conversions =
+SUMX (
+    VALUES ( dim_customers[arm] ),
+    VAR ArmCustomers = CALCULATE ( [Total Customers] )
+    VAR ArmRate = CALCULATE ( [Conversion Rate] )
+    RETURN IF (
+        SELECTEDVALUE ( dim_customers[arm] ) <> "control",
+        ( ArmRate - [Control Conversion Rate] ) * ArmCustomers
+    )
+)
+
+Average Order Value =
+CALCULATE ( AVERAGE ( fact_outcomes[spend] ), fact_outcomes[spend] > 0 )
+
+-- Targeting economics: measured lift comes from the policy table, money from the parameters.
+Targeted Customers = SUM ( policy_curve[n_targeted] )
+
+Incremental Conversion Rate (Policy) = AVERAGE ( policy_curve[incr_conv_rate] )
+
+Incremental Conversions (Policy) =
+[Incremental Conversion Rate (Policy)] * [Targeted Customers]
+
+Incremental Revenue (Policy) =
+[Incremental Conversions (Policy)] * [Average Order Value]
+
+Gross Profit (Policy) =
+[Incremental Revenue (Policy)] * [Gross Margin Rate Value]
+
+Campaign Cost (Policy) =
+[Targeted Customers] * [Email Cost Per Send Value]
+
+Net Contribution (Policy) =
+[Gross Profit (Policy)] - [Campaign Cost (Policy)]
+
+ROI (Policy) =
+DIVIDE ( [Net Contribution (Policy)], [Campaign Cost (Policy)] )
+
+Cost Per Incremental Conversion =
+DIVIDE ( [Campaign Cost (Policy)], [Incremental Conversions (Policy)] )
