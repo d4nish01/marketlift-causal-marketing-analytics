@@ -123,7 +123,7 @@ rises.
 
 ## 7. Validation and testing
 
-* 19 pytest tests: feature engineering invariants, leakage prevention, split determinism and
+* 24 pytest tests: feature engineering invariants, leakage prevention, split determinism and
   stratification, statistics against statsmodels references, uplift metric direction and scale,
   top-k mask behaviour (a regression test for a bug found during development), and artefact
   consistency (reported ATE must equal the ATE recomputed from the Parquet file).
