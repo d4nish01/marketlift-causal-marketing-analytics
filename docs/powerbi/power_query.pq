@@ -4,7 +4,7 @@
 // 1. Customers
 let
     Source = Csv.Document(
-        File.Contents("data/processed/customers.csv"),
+        File.Contents("dashboard/data/customers.csv"),
         [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
@@ -24,7 +24,7 @@ in
 // 2. Model scores
 let
     Source = Csv.Document(
-        File.Contents("artifacts/scores_uplift.csv"),
+        File.Contents("dashboard/data/scores.csv"),
         [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
@@ -40,7 +40,7 @@ in
 // 3. Budget curve (one row per strategy and reach level)
 let
     Source = Csv.Document(
-        File.Contents("reports/tables/17_budget_curve.csv"),
+        File.Contents("dashboard/data/budget_curve.csv"),
         [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),

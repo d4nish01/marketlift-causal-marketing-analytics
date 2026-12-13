@@ -1,0 +1,6 @@
+strategy,optimal_k,n_targeted,incr_conv_rate,incremental_conversions,incremental_revenue,campaign_cost,net_contribution,roi,cost_per_incr_conversion,email_cost_usd,gross_margin_rate
+no_campaign,0.0,0,0.0,0.0,0.0,0.0,0.0,,,0.1,0.4
+everyone,1.0,12801,0.0049,62.8312,7311.2622,1280.1,1644.4049,1.2846,20.3736,0.1,0.4
+random,1.0,12801,0.0049,62.8312,7311.2622,1280.1,1644.4049,1.2846,20.3736,0.1,0.4
+propensity,0.6,7681,0.0072,55.3778,6443.9582,768.1,1809.4833,2.3558,13.8702,0.1,0.4
+uplift,0.4,5120,0.0105,53.942,6276.8825,512.0,1998.753,3.9038,9.4917,0.1,0.4
