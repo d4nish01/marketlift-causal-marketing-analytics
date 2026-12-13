@@ -11,3 +11,4 @@ artifacts/*.joblib
 .DS_Store
 # Generated dashboard / Power BI extracts (recreate with --stage reports)
 dashboard/data/
+artifacts/logs/
