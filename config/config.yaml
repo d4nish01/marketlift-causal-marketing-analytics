@@ -1,0 +1,36 @@
+# MarketLift configuration. Every value here is either sourced from the dataset
+# documentation or an explicit, documented business assumption (see docs/ASSUMPTIONS.md).
+
+data:
+  source_url: "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv"
+  raw_path: "data/raw/hillstrom.csv"
+  raw_md5: "0af45f3c7ee495ed5654b398b1aab809"
+  parquet_path: "data/processed/customers.parquet"
+  db_path: "data/marketlift.duckdb"
+
+split:
+  seed: 42
+  train_frac: 0.60
+  val_frac: 0.20
+  test_frac: 0.20
+
+modeling:
+  seed: 42
+  n_splits: 5
+  optuna_trials: 30
+  optuna_timeout_seconds: 420
+
+business:
+  # Assumptions, not dataset facts. Used only for the financial layer, which is
+  # reported separately from the measured experimental results.
+  email_cost_usd: 0.10          # fully loaded cost to send one promotional email
+  gross_margin_rate: 0.40       # margin on incremental revenue
+  baseline_email_cost_usd: 0.10
+  sensitivity:
+    email_cost_usd: [0.02, 0.05, 0.10, 0.20, 0.40]
+    gross_margin_rate: [0.20, 0.30, 0.40, 0.50, 0.60]
+
+paths:
+  artifacts_dir: "artifacts"
+  figures_dir: "reports/figures"
+  tables_dir: "reports/tables"

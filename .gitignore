@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/processed/
+data/*.duckdb
+data/*.duckdb.wal
+.ipynb_checkpoints/
+artifacts/*.pkl
+artifacts/*.joblib
+.pytest_cache/
+.DS_Store
