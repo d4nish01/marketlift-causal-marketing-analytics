@@ -68,10 +68,9 @@ def classification_metrics(y_true: Sequence[int], y_score: Sequence[float],
 def precision_at_k(y_true: Sequence[int], y_score: Sequence[float], k: float) -> Dict[str, float]:
     """Precision (and lift over base rate) in the top-k fraction by score."""
     y_true = np.asarray(y_true)
-    y_score = np.asarray(y_score)
-    n = max(int(round(len(y_true) * k)), 1)
-    idx = np.argsort(-y_score)[:n]
-    precision = float(y_true[idx].mean())
+    mask = top_k_mask(y_score, k)
+    n = int(mask.sum())
+    precision = float(y_true[mask].mean())
     base = float(y_true.mean())
     return {"k": k, "n_targeted": n, "precision": precision, "base_rate": base,
             "lift": precision / base if base else float("nan")}
@@ -151,10 +150,8 @@ def uplift_at_k(y, t, score, k: float) -> float:
     """Incremental conversion rate among the top-k fraction (difference of rates)."""
     y = np.asarray(y, dtype=float)
     t = np.asarray(t, dtype=int)
-    score = np.asarray(score, dtype=float)
-    n = max(int(round(len(y) * k)), 1)
-    idx = np.argsort(-score)[:n]
-    yk, tk = y[idx], t[idx]
+    mask = top_k_mask(score, k)
+    yk, tk = y[mask], t[mask]
     nt, nc = tk.sum(), (1 - tk).sum()
     if nt == 0 or nc == 0:
         return float("nan")
@@ -162,10 +159,16 @@ def uplift_at_k(y, t, score, k: float) -> float:
 
 
 def incremental_conversions_at_k(y, t, score, k: float, population: int | None = None) -> float:
-    """Incremental conversions produced by targeting the top-k fraction."""
+    """Incremental conversions produced by targeting the top-k fraction.
+
+    The count uses the number of rows the top-k rule actually selects, not
+    ``len(y) * k``: those differ whenever the rounding in ``top_k_mask`` bites,
+    and the two must not disagree about who is targeted.
+    """
     rate = uplift_at_k(y, t, score, k)
-    n = population if population is not None else len(y)
-    return float(rate * n * k)
+    n_targeted = int(top_k_mask(score, k).sum())
+    total = population if population is not None else len(y)
+    return float(rate * total * n_targeted / len(y))
 
 
 def top_k_mask(score: Sequence[float], k: float) -> np.ndarray:
