@@ -70,3 +70,25 @@ def test_classification_metrics_keys():
     out = metrics.classification_metrics(y, score)
     for key in ["roc_auc", "pr_auc", "precision", "recall", "f1", "log_loss", "brier"]:
         assert key in out
+
+
+def test_top_k_selection_is_the_same_everywhere_and_counts_rows_selected():
+    """Ties must not change who is targeted, and the incremental count must use
+    the rows the rule actually selects rather than len(y) * k."""
+    n, k = 101, 0.1
+    rng = np.random.default_rng(0)
+    y = (rng.random(n) < 0.2).astype(int)
+    t = rng.integers(0, 2, n)
+    score = np.round(rng.random(n), 1)          # heavy ties on purpose
+
+    mask = metrics.top_k_mask(score, k)
+    n_targeted = int(mask.sum())
+    assert n_targeted == 10                      # round(101 * 0.1) == 10
+
+    assert metrics.precision_at_k(y, score, k)["n_targeted"] == n_targeted
+    assert metrics.uplift_at_k(y, t, score, k) == pytest.approx(
+        y[mask][t[mask] == 1].mean() - y[mask][t[mask] == 0].mean()
+    )
+    assert metrics.incremental_conversions_at_k(y, t, score, k) == pytest.approx(
+        metrics.uplift_at_k(y, t, score, k) * n_targeted
+    )
