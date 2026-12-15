@@ -34,9 +34,9 @@ class SplitConfig:
 @dataclass
 class ModelingConfig:
     seed: int = 42
-    n_splits: int = 5
-    optuna_trials: int = 30
-    optuna_timeout_seconds: int = 420
+    n_splits: int = 3
+    optuna_trials: int = 14
+    optuna_timeout_seconds: int = 200
 
 
 @dataclass
@@ -84,3 +84,5 @@ class Settings:
             if hasattr(block, key):
                 return self.paths.resolve(getattr(block, key))
         raise KeyError(key)
+
+# Defaults mirror config/config.yaml so a missing key cannot change the run silently.
