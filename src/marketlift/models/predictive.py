@@ -117,6 +117,21 @@ def _run_dir(settings: Settings) -> Path:
     return d
 
 
+def make_cv(settings: Settings) -> StratifiedKFold:
+    """Cross-validation splitter for tuning, driven by config/config.yaml.
+
+    ``modeling.n_splits`` used to be ignored: the tuner always used three folds
+    while the config file advertised five. The fold count and seed now come from
+    the settings object, so the file describes the run that produced the
+    artefacts.
+    """
+    return StratifiedKFold(
+        n_splits=settings.modeling.n_splits,
+        shuffle=True,
+        random_state=settings.modeling.seed,
+    )
+
+
 def tune_and_store(name: str, settings: Settings) -> Dict:
     """Tune one family, score validation/test, checkpoint predictions to disk."""
     df = load_processed(settings)
@@ -125,7 +140,7 @@ def tune_and_store(name: str, settings: Settings) -> Dict:
     Xva, yva = feature_frame(parts["val"]), parts["val"]["conversion"].to_numpy()
     Xte, yte = feature_frame(parts["test"]), parts["test"]["conversion"].to_numpy()
 
-    cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=settings.modeling.seed)
+    cv = make_cv(settings)
     if name == "random_forest":
         # Random Forest is a reference model, not the expected winner. Tuning it
         # costs ~16s per fit on one core, so a fixed, standard configuration is
@@ -340,3 +355,5 @@ def run(settings: Settings, models: list[str] | None = None) -> Dict:
             tune_and_store(name, settings)
         return {"tuned": models}
     return finalize(settings)
+
+# The fold count and seed come from config/config.yaml.
