@@ -16,7 +16,9 @@ split:
 
 modeling:
   seed: 42
-  n_splits: 5
+  # Fold count used by the tuner. The shipped artefacts were produced with three
+  # folds; raising it means re-running the predictive stage.
+  n_splits: 3
   optuna_trials: 14
   optuna_timeout_seconds: 200
 
@@ -34,3 +36,5 @@ paths:
   artifacts_dir: "artifacts"
   figures_dir: "reports/figures"
   tables_dir: "reports/tables"
+
+# Every value above is read by src/marketlift/config.py at load time.
