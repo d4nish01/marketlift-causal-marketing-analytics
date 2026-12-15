@@ -34,4 +34,15 @@ def test_shipped_config_states_the_fold_count_used_for_the_artefacts():
     assert Settings.load().modeling.n_splits == 3
 
 
+
+def test_modeling_defaults_match_the_shipped_config():
+    """A missing key must not silently change the run."""
+    shipped = Settings.load().modeling
+    defaults = ModelingConfig()
+
+    assert defaults.seed == shipped.seed
+    assert defaults.n_splits == shipped.n_splits
+    assert defaults.optuna_trials == shipped.optuna_trials
+    assert defaults.optuna_timeout_seconds == shipped.optuna_timeout_seconds
+
 # A config value nothing reads is a claim, not a setting.
